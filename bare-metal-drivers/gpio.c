@@ -4,7 +4,8 @@
 
 
 /* Initialization */
-int8_t GPIO_Init(GPIO_TypeDef *GPIOx, const gpio_config_t *config){
+int8_t GPIO_Init(GPIO_TypeDef *GPIOx, const gpio_config_t *config)
+{
 	// need to set mode speed pull/push op-type AF
 
 	if(GPIOx == NULL || config == NULL || config->pin>15 || config->alternate_function >15)
@@ -50,6 +51,42 @@ int8_t GPIO_Init(GPIO_TypeDef *GPIOx, const gpio_config_t *config){
 
 	return 0;
 }
+
+
+/* De-Initialization */
+int8_t GPIO_De_init(GPIO_TypeDef *GPIOx)
+{
+
+	if(GPIOx == NULL)
+	{
+		return -1;
+	}
+
+	if(GPIOx == GPIOA)
+	{
+		GPIOx->MODER = 0xA8000000;
+		GPIOx->OSPEEDR = 0x0C000000;
+		GPIOx->PUPDR = 0x64000000;
+
+	}
+	else if(GPIOx == GPIOB)
+	{
+		GPIOx->MODER = 0x00000280;
+		GPIOx->OSPEEDR = 0x000000C0;
+		GPIOx->PUPDR = 0x00000100;
+	}
+	else
+	{
+		GPIOx->MODER = 0x00;
+		GPIOx->OSPEEDR = 0x00;
+		GPIOx->PUPDR = 0x00;
+		GPIOx->AFR[0] = 0x00;
+		GPIOx->AFR[1] = 0x00;
+	}
+
+	return 0;
+}
+
 
 
 /* GPIO read/write */

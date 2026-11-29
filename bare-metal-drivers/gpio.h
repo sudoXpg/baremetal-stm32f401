@@ -54,6 +54,9 @@ typedef struct {
 
 /* Initialization */
 int8_t GPIO_Init(GPIO_TypeDef *GPIOx, const gpio_config_t *config);
+/* De-Initialization */
+int8_t GPIO_De_init(GPIO_TypeDef *GPIOx);
+
 
 /* GPIO read/write */
 int8_t GPIO_WritePin(GPIO_TypeDef *GPIOx, uint8_t pin, gpio_state_t state);
